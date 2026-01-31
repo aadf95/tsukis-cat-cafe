@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Tsuki’s Cat Café: café + refugio felino + adopción responsable. Reserva tu visita, conoce a nuestros gatos y disfruta de un espacio cálido en Segovia." />
+  <title>Tsuki’s Cat Café | Café + Gatos + Adopción</title>
+  <style>
+    :root{
+      /* Paleta basada en el logo Tsuki’s Cat Café */
+      --bg:#FAF0E7;            /* crema fondo */
+      --card:#FFF7EF;          /* crema claro */
+      --card2:#F3E6D8;         /* beige suave */
+      --text:#5E4C51;          /* marrón malva */
+      --muted:#8A7A7E;         /* gris cálido */
+      --accent:#FBE3AF;        /* amarillo luna */
+      --accent2:#CDBBCE;       /* lavanda suave */
+      --ok:#A7C7A1;            /* verde suave */
+      --bad:#E7A7A7;           /* rojo suave */
+      --shadow: 0 18px 40px rgba(94,76,81,.18);
+      --radius: 22px;
+      --radius2: 16px;
+      --max: 1120px;
+      --ring: 0 0 0 4px rgba(251,227,175,.45);
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font);
+      background: radial-gradient(1200px 600px at 15% 5%, rgba(125,211,252,.10), transparent 55%),
+                  radial-gradient(900px 500px at 85% 8%, rgba(255,204,102,.14), transparent 55%),
+                  radial-gradient(900px 800px at 60% 90%, rgba(134,239,172,.08), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding: 0 20px;}
+
+    /* Nav */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: rgba(15,15,18,.55);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 0; gap:14px;}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px;}
+    .logo{
+      width:36px; height:36px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(255,204,102,.95), rgba(125,211,252,.70));
+      box-shadow: 0 10px 26px rgba(0,0,0,.3);
+      display:grid; place-items:center;
+      color:#171717;
+      font-weight:900;
+    }
+    .brand small{display:block; color:var(--muted); font-weight:600; letter-spacing:.2px; margin-top:-2px;}
+
+    .nav-links{display:flex; gap:16px; align-items:center; flex-wrap:wrap; justify-content:flex-end;}
+    .nav-links a{color:var(--muted); font-weight:650; font-size:.95rem; padding:8px 10px; border-radius:12px;}
+    .nav-links a:hover{color:var(--text); background: rgba(255,255,255,.06)}
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      padding:10px 14px; border-radius:14px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--text);
+      font-weight:750;
+      box-shadow: 0 10px 22px rgba(0,0,0,.20);
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+      gap:10px;
+      cursor:pointer;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.11)}
+    .btn:focus{outline:none; box-shadow: var(--ring), 0 10px 22px rgba(0,0,0,.20);}
+
+    .btn-accent{background: linear-gradient(135deg, rgba(255,204,102,.95), rgba(255,204,102,.65)); border-color: rgba(255,204,102,.30); color:#1a1a1a;}
+    .btn-accent:hover{background: linear-gradient(135deg, rgba(255,204,102,1), rgba(255,204,102,.72));}
+
+    /* Hero */
+    .hero{padding: 42px 0 22px;}
+    .hero-grid{display:grid; grid-template-columns: 1.2fr .8fr; gap:22px; align-items:stretch;}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .hero-main{padding: 26px 22px; position:relative;}
+    .tag{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 7px 12px; border-radius: 999px;
+      background: rgba(255,204,102,.10);
+      border: 1px solid rgba(255,204,102,.18);
+      color: #ffe6b3;
+      font-weight: 750;
+      font-size: .92rem;
+    }
+
+    h1{margin:14px 0 10px; font-size: clamp(2.05rem, 4vw, 3.2rem); line-height:1.08; letter-spacing:-.6px;}
+    .lead{color:var(--muted); font-size: 1.05rem; max-width: 62ch; margin: 0 0 18px;}
+
+    .hero-ctas{display:flex; gap:12px; flex-wrap:wrap; margin-top:16px;}
+
+    .hero-mini{
+      padding: 18px;
+      display:flex; flex-direction:column; gap:14px;
+      background: linear-gradient(180deg, rgba(22,22,27,.92), rgba(22,22,27,.72));
+    }
+
+    .mini-row{display:flex; gap:12px; align-items:flex-start;}
+    .icon{
+      width:42px; height:42px; border-radius: 16px;
+      background: rgba(125,211,252,.12);
+      border: 1px solid rgba(125,211,252,.18);
+      display:grid; place-items:center;
+      flex: 0 0 auto;
+    }
+    .mini-row strong{display:block;}
+    .mini-row span{display:block; color:var(--muted); font-size:.94rem;}
+
+    /* Sections */
+    section{padding: 22px 0;}
+    .section-title{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin: 8px 0 14px;}
+    .section-title h2{margin:0; font-size: 1.55rem; letter-spacing:-.3px;}
+    .section-title p{margin:0; color:var(--muted); max-width: 70ch;}
+
+    .grid-3{display:grid; grid-template-columns: repeat(3, 1fr); gap:16px;}
+    .grid-2{display:grid; grid-template-columns: repeat(2, 1fr); gap:16px;}
+
+    .service{padding:16px; border-radius: var(--radius2); background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08);}
+    .service h3{margin: 10px 0 6px; font-size: 1.08rem;}
+    .service p{margin:0; color:var(--muted); font-size:.96rem;}
+
+    .pill{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px; border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      color: var(--muted);
+      font-weight: 650;
+      font-size:.88rem;
+      margin-right:8px;
+      margin-top:10px;
+    }
+
+    /* Carousel */
+    .carousel{position:relative; border-radius: var(--radius); overflow:hidden; border:1px solid rgba(94,76,81,.12); background: rgba(255,255,255,.45);}
+    .car-viewport{overflow:hidden;}
+    .car-track{display:flex; transition: transform .35s ease; will-change: transform;}
+    .car-slide{min-width:100%; margin:0; position:relative;}
+    .car-slide img{width:100%; height: 320px; object-fit: cover; display:block;}
+    .car-slide figcaption{
+      position:absolute; left:12px; bottom:12px;
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(94,76,81,.12);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: .92rem;
+    }
+    .car-btn{
+      position:absolute; top:50%; transform: translateY(-50%);
+      width:44px; height:44px; border-radius: 16px;
+      border: 1px solid rgba(94,76,81,.14);
+      background: rgba(255,255,255,.82);
+      color: var(--text);
+      font-size: 28px;
+      font-weight: 900;
+      display:grid; place-items:center;
+      cursor:pointer;
+      box-shadow: 0 10px 22px rgba(94,76,81,.18);
+    }
+    .car-btn:hover{filter: brightness(1.02)}
+    .car-btn:focus{outline:none; box-shadow: var(--ring), 0 10px 22px rgba(94,76,81,.18);}
+    .car-btn.prev{left:10px;}
+    .car-btn.next{right:10px;}
+
+    .car-dots{
+      position:absolute; left:0; right:0; bottom:10px;
+      display:flex; gap:8px; justify-content:center; align-items:center;
+      padding: 8px;
+    }
+    .car-dot{
+      width:10px; height:10px; border-radius: 999px;
+      border: 1px solid rgba(94,76,81,.22);
+      background: rgba(255,255,255,.70);
+      cursor:pointer;
+    }
+    .car-dot[aria-current="true"]{background: rgba(251,227,175,.95); border-color: rgba(94,76,81,.18);}
+
+    /* Pricing */
+    .pricing{padding:18px;}
+    .price-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px;}
+    .price{font-size: 1.8rem; font-weight: 900; letter-spacing:-.5px;}
+    .price small{font-size: .92rem; color: var(--muted); font-weight:700;}
+    ul{margin: 12px 0 0; padding-left: 18px; color: var(--muted);}
+    li{margin: 6px 0;}
+
+    /* Booking */
+    .form{padding:18px;}
+    label{display:block; font-weight:750; margin: 12px 0 6px;}
+    input, select, textarea{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.18);
+      color: var(--text);
+      outline:none;
+    }
+    input:focus, select:focus, textarea:focus{box-shadow: var(--ring); border-color: rgba(255,204,102,.40)}
+    textarea{min-height: 96px; resize: vertical;}
+    .form-row{display:grid; grid-template-columns: 1fr 1fr; gap:12px;}
+    .hint{color: var(--muted); font-size: .9rem; margin-top:8px;}
+
+    /* FAQ */
+    details{
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    summary{cursor:pointer; font-weight:800; color: var(--text);}
+    details p{margin: 8px 0 2px; color: var(--muted)}
+
+    /* Footer */
+    footer{padding: 26px 0 34px; color: var(--muted);}
+    .foot{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;}
+    .foot a{color: var(--muted); text-decoration: underline; text-underline-offset: 3px;}
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero-grid{grid-template-columns: 1fr;}
+      .grid-3{grid-template-columns: 1fr;}
+      .grid-2{grid-template-columns: 1fr;}
+      .form-row{grid-template-columns: 1fr;}
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      .btn{transition:none}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Ir al inicio">
+        <div class="logo">猫</div>
+        <div>
+          Tsuki’s Cat Café
+          <small>Segovia · café + adopción responsable</small>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#adopcion">Adopción</a>
+        <a href="#precios">Precios</a>
+        <a href="#reservas">Reservas</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-accent" href="#reservas">Reservar visita</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap">
+
+      <section class="hero">
+        <!-- Carrusel de imágenes -->
+        <div class="card" style="margin-bottom:22px;">
+          <div class="carousel" aria-label="Galería del café y gatos en adopción">
+            <div class="carousel-track">
+              <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987" alt="Gato en adopción relajado" />
+              <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348" alt="Interior de cafetería acogedora" />
+              <img src="https://images.unsplash.com/photo-1546491764-67a5b8d5c16a" alt="Gato jugando en el café" />
+              <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814" alt="Espacio cálido tipo cat café" />
+            </div>
+            <button class="carousel-btn prev" aria-label="Imagen anterior">‹</button>
+            <button class="carousel-btn next" aria-label="Imagen siguiente">›</button>
+          </div>
+        </div>
+        <div class="hero-grid">
+          <div class="card hero-main">
+            <div class="tag">☕🐾 Café calmado · Gatos felices · Conexiones reales</div>
+            <h1>Un café con ronroneo y propósito.</h1>
+            <p class="lead">
+              En Tsuki’s Cat Café vienes por el matcha, te quedas por el ronroneo, y quizás te vas con una historia nueva en forma de adopción.
+              Somos un espacio de bienestar felino y humano: visita por franjas horarias, normas claras y mucha ternura con límites sanos.
+            </p>
+
+            <div>
+              <span class="pill">🕯️ Ambiente cálido</span>
+              <span class="pill">🧼 Higiene y seguridad</span>
+              <span class="pill">🤝 Adopción responsable</span>
+              <span class="pill">🎟️ Cupos limitados</span>
+            </div>
+
+            <div class="hero-ctas">
+              <a class="btn btn-accent" href="#reservas">Reservar ahora</a>
+              <a class="btn" href="#servicios">Ver servicios</a>
+              <a class="btn" href="#adopcion">Cómo adoptar</a>
+            </div>
+
+            <p class="hint">Tip: si vienes por primera vez, lee las reglas rápidas en la sección “FAQ”.</p>
+          </div>
+
+          <aside class="card hero-mini" aria-label="Información rápida">
+            <div class="mini-row">
+              <div class="icon">⏰</div>
+              <div>
+                <strong>Visitas por turnos</strong>
+                <span>Sesiones de 60–90 min (según aforo) para mantener calma y bienestar.</span>
+              </div>
+            </div>
+            <div class="mini-row">
+              <div class="icon">🐈</div>
+              <div>
+                <strong>Gatos sociables (y con espacios)</strong>
+                <span>Zonas de descanso elevadas, refugios y “no molestar” siempre respetado.</span>
+              </div>
+            </div>
+            <div class="mini-row">
+              <div class="icon">🏠</div>
+              <div>
+                <strong>Adopción con protectoras</strong>
+                <span>Trabajamos con asociaciones locales. Tú conectas, ellas validan el proceso.</span>
+              </div>
+            </div>
+            <div class="mini-row">
+              <div class="icon">📍</div>
+              <div>
+                <strong>Segovia centro</strong>
+                <span>Dirección: <em>por confirmar</em> · Accesible y cerca de todo lo bonito.</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section id="galeria">
+        <div class="section-title">
+          <h2>Galería</h2>
+          <p>Un vistazo al ambiente del café y a nuestros michis en adopción. (Fotos de ejemplo: puedes sustituirlas por las tuyas.)</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="padding:16px;">
+            <h3 style="margin:0 0 10px;">El café</h3>
+            <div class="carousel" data-carousel="cafe">
+              <button class="car-btn prev" type="button" aria-label="Foto anterior">‹</button>
+              <div class="car-viewport" aria-live="polite">
+                <div class="car-track">
+                  <figure class="car-slide">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80" alt="Barra de café cálida y acogedora" loading="lazy" />
+                    <figcaption>Barra cálida · luz suave</figcaption>
+                  </figure>
+                  <figure class="car-slide">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1600&q=80" alt="Mesa con café y ambiente tranquilo" loading="lazy" />
+                    <figcaption>Rincón lectura · calma</figcaption>
+                  </figure>
+                  <figure class="car-slide">
+                    <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1600&q=80" alt="Espacio tipo lounge con decoración cozy" loading="lazy" />
+                    <figcaption>Lounge · estética cozy</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <button class="car-btn next" type="button" aria-label="Foto siguiente">›</button>
+              <div class="car-dots" aria-label="Indicadores"></div>
+            </div>
+            <p class="hint">Consejo: usa 3–6 fotos reales del local (entrada, barra, zona lounge, detalle decorativo, etc.).</p>
+          </div>
+
+          <div class="card" style="padding:16px;">
+            <h3 style="margin:0 0 10px;">Gatitos en adopción</h3>
+            <div class="carousel" data-carousel="cats">
+              <button class="car-btn prev" type="button" aria-label="Foto anterior">‹</button>
+              <div class="car-viewport" aria-live="polite">
+                <div class="car-track">
+                  <figure class="car-slide">
+                    <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=1600&q=80" alt="Gato blanco y beige mirando a cámara" loading="lazy" />
+                    <figcaption>Tsuki · 2 años · sociable</figcaption>
+                  </figure>
+                  <figure class="car-slide">
+                    <img src="https://images.unsplash.com/photo-1519052537078-e6302a4968d4?auto=format&fit=crop&w=1600&q=80" alt="Gato atigrado descansando" loading="lazy" />
+                    <figcaption>Mochi · tranquilo · mimos con permiso</figcaption>
+                  </figure>
+                  <figure class="car-slide">
+                    <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?auto=format&fit=crop&w=1600&q=80" alt="Gato gris con ojos expresivos" loading="lazy" />
+                    <figcaption>Yuzu · curioso · hogar calmado</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <button class="car-btn next" type="button" aria-label="Foto siguiente">›</button>
+              <div class="car-dots" aria-label="Indicadores"></div>
+            </div>
+            <p class="hint">Sustituye nombre/edad/rasgos por los reales según la protectora.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="sobre">
+        <div class="section-title">
+          <h2>Sobre Tsuki’s</h2>
+          <p>Un concepto sencillo: café de calidad + refugio felino + educación para la adopción responsable.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="padding:18px;">
+            <h3 style="margin:0 0 8px;">Nuestra idea (en 30 segundos)</h3>
+            <p style="margin:0; color:var(--muted)">
+              Somos un cat café con dos mundos bien definidos: <strong>zona café</strong> (siempre libre de gatos) y <strong>zona lounge felina</strong>
+              (acceso con reserva). Así cuidamos la higiene, el descanso de los gatos y la experiencia de quien viene.
+            </p>
+            <ul>
+              <li>Diseño pensado para reducir estrés: rutas de escape, alturas, escondites y zonas tranquilas.</li>
+              <li>Reglas claras para proteger a los gatos (y evitar el típico “sobreamor”).</li>
+              <li>Un puente bonito hacia la adopción, sin prisas ni impulsos.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="padding:18px;">
+            <h3 style="margin:0 0 8px;">Qué nos hace diferentes</h3>
+            <div class="grid-2">
+              <div class="service">
+                <div class="icon" style="width:38px;height:38px;border-radius:14px">🌿</div>
+                <h3>Ritmo lento</h3>
+                <p>Sesiones controladas para que el espacio se sienta como un suspiro, no como un centro comercial.</p>
+              </div>
+              <div class="service">
+                <div class="icon" style="width:38px;height:38px;border-radius:14px">🧠</div>
+                <h3>Educación felina</h3>
+                <p>Te contamos “por qué” de cada regla, para que la convivencia con tu futuro gato sea mejor.</p>
+              </div>
+              <div class="service">
+                <div class="icon" style="width:38px;height:38px;border-radius:14px">🤍</div>
+                <h3>Adopción responsable</h3>
+                <p>Con apoyo de asociaciones: entrevistas, requisitos y seguimiento. Amor con checklist.</p>
+              </div>
+              <div class="service">
+                <div class="icon" style="width:38px;height:38px;border-radius:14px">✨</div>
+                <h3>Estética con alma</h3>
+                <p>Texturas cálidas, luz suave y rincones “cuento”. Perfecto para leer, pensar o respirar.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="servicios">
+        <div class="section-title">
+          <h2>Servicios</h2>
+          <p>Todo lo que puedes hacer en Tsuki’s. Puedes usar este bloque tal cual en tu web y luego ajustar nombres/precios.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="service">
+            <div class="icon">☕</div>
+            <h3>Cafetería (zona libre de gatos)</h3>
+            <p>Bebidas calientes, frías y repostería. Opciones veganas y sin lactosa (según temporada).</p>
+          </div>
+          <div class="service">
+            <div class="icon">🐾</div>
+            <h3>Lounge felino (con reserva)</h3>
+            <p>Acceso por turnos, aforo limitado, y un entorno diseñado para el bienestar de los gatos.</p>
+          </div>
+          <div class="service">
+            <div class="icon">🏡</div>
+            <h3>Programa de adopción</h3>
+            <p>Con protectoras: conoce a los gatos, recibe orientación y empieza el proceso responsable.</p>
+          </div>
+          <div class="service">
+            <div class="icon">📚</div>
+            <h3>Rincón lectura & study</h3>
+            <p>Mesas cómodas, enchufes (si aplica) y ambiente suave. Ideal para estudiar o escribir.</p>
+          </div>
+          <div class="service">
+            <div class="icon">🎨</div>
+            <h3>Talleres & eventos</h3>
+            <p>Charlas sobre cuidado felino, talleres creativos, clubs de lectura, días temáticos.</p>
+          </div>
+          <div class="service">
+            <div class="icon">🛍️</div>
+            <h3>Tienda solidaria</h3>
+            <p>Merch, ilustraciones, accesorios y donaciones. Parte de los ingresos apoya a las asociaciones.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="adopcion">
+        <div class="section-title">
+          <h2>Cómo funciona la adopción</h2>
+          <p>La idea es que la conexión ocurra aquí, pero la decisión se tome con cabeza y acompañamiento.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="padding:18px;">
+            <h3 style="margin:0 0 8px;">Pasos del proceso</h3>
+            <ol style="margin:0; padding-left: 18px; color:var(--muted)">
+              <li><strong>Visita y conexión:</strong> vienes al lounge, observas, interactúas respetando señales.</li>
+              <li><strong>Consulta rápida:</strong> te contamos el perfil del gato (rutina, sociabilidad, necesidades).</li>
+              <li><strong>Solicitud:</strong> rellenas un formulario (en el café o online) con tu contexto y experiencia.</li>
+              <li><strong>Validación con la protectora:</strong> entrevista, requisitos y, si aplica, visita domiciliaria.</li>
+              <li><strong>Adopción:</strong> firma, seguimiento y acompañamiento. La historia continúa en tu casa.</li>
+            </ol>
+            <p class="hint">*Nota: esto es un ejemplo editable. Cada protectora tiene su propio protocolo.*</p>
+          </div>
+
+          <div class="card" style="padding:18px;">
+            <h3 style="margin:0 0 8px;">Adopción responsable (reglas de oro)</h3>
+            <ul>
+              <li>Adoptar no es “comprar un mood”. Es sumar una vida a tu rutina.</li>
+              <li>Compatibilidad antes que estética: energía, sociabilidad, tolerancia a ruidos, etc.</li>
+              <li>Plan de adaptación: habitación segura, feromonas (si aplica), introducciones progresivas.</li>
+              <li>Compromiso veterinario y bienestar a largo plazo.</li>
+            </ul>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+              <span class="pill" style="border-color: rgba(134,239,172,.25);">✅ Con calma</span>
+              <span class="pill" style="border-color: rgba(255,204,102,.25);">🧭 Con guía</span>
+              <span class="pill" style="border-color: rgba(125,211,252,.25);">📋 Con requisitos</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="precios">
+        <div class="section-title">
+          <h2>Precios (ejemplo)</h2>
+          <p>Te dejo una estructura lista para web. Cambia cifras y lo que incluye cada pase según tu plan.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card pricing">
+            <div class="price-head">
+              <div>
+                <strong>Pase Lounge</strong>
+                <div style="color:var(--muted)">1 persona · 60 min</div>
+              </div>
+              <div class="price">8€ <small>/ visita</small></div>
+            </div>
+            <ul>
+              <li>Acceso a la zona felina</li>
+              <li>Bebida incluida (básica)</li>
+              <li>Orientación breve de normas</li>
+            </ul>
+            <div style="margin-top:14px;"><a class="btn btn-accent" href="#reservas">Reservar</a></div>
+          </div>
+
+          <div class="card pricing">
+            <div class="price-head">
+              <div>
+                <strong>Pase Duo</strong>
+                <div style="color:var(--muted)">2 personas · 60–90 min</div>
+              </div>
+              <div class="price">15€ <small>/ visita</small></div>
+            </div>
+            <ul>
+              <li>Acceso a la zona felina</li>
+              <li>2 bebidas básicas</li>
+              <li>Mejor para primera visita</li>
+            </ul>
+            <div style="margin-top:14px;"><a class="btn btn-accent" href="#reservas">Reservar</a></div>
+          </div>
+
+          <div class="card pricing">
+            <div class="price-head">
+              <div>
+                <strong>Evento / Taller</strong>
+                <div style="color:var(--muted)">según temática</div>
+              </div>
+              <div class="price">12–25€ <small>/ plaza</small></div>
+            </div>
+            <ul>
+              <li>Actividad guiada</li>
+              <li>Bebida (según evento)</li>
+              <li>Parte solidaria (si aplica)</li>
+            </ul>
+            <div style="margin-top:14px;"><a class="btn" href="#reservas">Consultar</a></div>
+          </div>
+        </div>
+
+        <p class="hint">Sugerencia: añade un aviso “Los precios pueden cambiar según temporada” si lo necesitas.</p>
+      </section>
+
+      <section id="reservas">
+        <div class="section-title">
+          <h2>Reservas</h2>
+          <p>Formulario de ejemplo. Puedes conectarlo a Google Forms, Typeform, Calendly o a tu backend.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card form">
+            <form onsubmit="return handleSubmit(event)" aria-label="Formulario de reserva">
+              <div class="form-row">
+                <div>
+                  <label for="nombre">Nombre</label>
+                  <input id="nombre" name="nombre" placeholder="Tu nombre" required />
+                </div>
+                <div>
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" placeholder="tu@email.com" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div>
+                  <label for="fecha">Fecha</label>
+                  <input id="fecha" name="fecha" type="date" required />
+                </div>
+                <div>
+                  <label for="turno">Turno</label>
+                  <select id="turno" name="turno" required>
+                    <option value="">Elige un turno</option>
+                    <option>10:00</option>
+                    <option>12:00</option>
+                    <option>16:00</option>
+                    <option>18:00</option>
+                    <option>19:30</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div>
+                  <label for="personas">Personas</label>
+                  <select id="personas" name="personas" required>
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="tipo">Tipo de visita</label>
+                  <select id="tipo" name="tipo" required>
+                    <option value="">Selecciona</option>
+                    <option>Pase Lounge</option>
+                    <option>Pase Duo</option>
+                    <option>Solo cafetería</option>
+                    <option>Evento / taller</option>
+                  </select>
+                </div>
+              </div>
+
+              <label for="msg">Notas (opcional)</label>
+              <textarea id="msg" name="msg" placeholder="Alergias, movilidad reducida, si vienes con alguien menor, etc."></textarea>
+
+              <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:14px;">
+                <button class="btn btn-accent" type="submit">Enviar reserva</button>
+                <a class="btn" href="#faq">Ver reglas antes</a>
+              </div>
+              <p class="hint" id="formHint">Al enviar, se abrirá tu email con los datos prellenados (modo demo). Conecta esto a tu sistema cuando quieras.</p>
+            </form>
+          </div>
+
+          <div class="card" style="padding:18px;">
+            <h3 style="margin:0 0 8px;">Contacto</h3>
+            <p style="margin:0; color:var(--muted)">Completa con tus datos reales cuando los tengas listos.</p>
+            <ul>
+              <li><strong>Dirección:</strong> Segovia, España (por confirmar)</li>
+              <li><strong>Horario:</strong> Mar–Dom · 10:00–20:30 (ejemplo)</li>
+              <li><strong>Teléfono:</strong> +34 000 000 000</li>
+              <li><strong>Email:</strong> hola@tsukiscatcafe.com</li>
+              <li><strong>Instagram:</strong> @tsukiscatcafe</li>
+            </ul>
+
+            <div class="service" style="margin-top:14px;">
+              <h3 style="margin:0 0 6px;">Accesibilidad</h3>
+              <p>Si alguien del grupo tiene movilidad reducida o sensibilidad sensorial, avísanos: ajustamos el asiento y sugerimos el turno más tranquilo.</p>
+            </div>
+
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn" href="#">Ver menú (PDF)</a>
+              <a class="btn" href="#">Comprar tarjeta regalo</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="section-title">
+          <h2>FAQ y reglas rápidas</h2>
+          <p>Reglas claras = gatos tranquilos = experiencia bonita. (Y menos “ay, no sabía”).</p>
+        </div>
+
+        <div class="grid-2">
+          <details open>
+            <summary>¿Puedo tocar a los gatos?</summary>
+            <p>Sí, si el gato se acerca y te lo pide. Si está durmiendo, comiendo o escondido, se respeta. En Tsuki’s el “no” también es cariño.</p>
+          </details>
+          <details>
+            <summary>¿Pueden entrar niños?</summary>
+            <p>Depende de la política del café. Recomendación: +8 años, siempre supervisados y con normas explicadas. Menores y gatos nerviosos no hacen buena pareja.</p>
+          </details>
+          <details>
+            <summary>¿Se puede entrar con mascotas?</summary>
+            <p>No en la zona felina. La cafetería puede tener una política aparte, pero lo habitual es mantener el área de gatos como “territorio seguro”.</p>
+          </details>
+          <details>
+            <summary>¿Qué pasa si soy alérgica/o?</summary>
+            <p>Te aconsejamos visitarnos solo en cafetería o consultar a tu médico. En el lounge siempre habrá presencia de pelo y caspa, por muy limpio que esté.</p>
+          </details>
+          <details>
+            <summary>¿Cómo sé qué gatos están en adopción?</summary>
+            <p>En la web (sección “Adopción”) y en fichas visibles en el café. Incluye personalidad, rutina, compatibilidades y necesidades.</p>
+          </details>
+          <details>
+            <summary>¿Puedo reservar para un evento privado?</summary>
+            <p>Sí, con condiciones: respetando el descanso de los gatos, aforo, y una franja que no altere su rutina. Es un “sí” con límites.</p>
+          </details>
+        </div>
+      </section>
+
+      <footer>
+        <div class="wrap foot">
+          <div>
+            <strong style="color:var(--text)">Tsuki’s Cat Café</strong><br />
+            <span>© <span id="year"></span> · Segovia · Hecho con calma y buen criterio 🐾</span>
+          </div>
+          <div style="display:flex; gap:14px; flex-wrap:wrap;">
+            <a href="#">Aviso legal</a>
+            <a href="#">Privacidad</a>
+            <a href="#">Cookies</a>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <script>
+    // --- Carousel helper (supports multiple carousels) ---
+    function setupCarousel(root, {autoplay=true, interval=5200} = {}){
+      const track = root.querySelector('.car-track');
+      const slides = Array.from(root.querySelectorAll('.car-slide'));
+      const prevBtn = root.querySelector('.car-btn.prev');
+      const nextBtn = root.querySelector('.car-btn.next');
+      const dotsWrap = root.querySelector('.car-dots');
+
+      let index = 0;
+      let timer = null;
+
+      // Build dots
+      dotsWrap.innerHTML = '';
+      const dots = slides.map((_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'car-dot';
+        b.setAttribute('aria-label', `Ir a la foto ${i+1}`);
+        b.addEventListener('click', () => goTo(i));
+        dotsWrap.appendChild(b);
+        return b;
+      });
+
+      function update(){
+        track.style.transform = `translateX(${-index * 100}%)`;
+        dots.forEach((d, i) => d.setAttribute('aria-current', i === index ? 'true' : 'false'));
+      }
+
+      function goTo(i){
+        index = (i + slides.length) % slides.length;
+        update();
+        restart();
+      }
+
+      function next(){ goTo(index + 1); }
+      function prev(){ goTo(index - 1); }
+
+      function restart(){
+        if(!autoplay) return;
+        stop();
+        timer = setInterval(next, interval);
+      }
+
+      function stop(){
+        if(timer) clearInterval(timer);
+        timer = null;
+      }
+
+      prevBtn.addEventListener('click', prev);
+      nextBtn.addEventListener('click', next);
+
+      // Pause on hover / focus for accessibility
+      root.addEventListener('mouseenter', stop);
+      root.addEventListener('mouseleave', restart);
+      root.addEventListener('focusin', stop);
+      root.addEventListener('focusout', restart);
+
+      update();
+      restart();
+    }
+
+    // Demo booking handler: opens a mailto with the form data.
+    function handleSubmit(e){
+      e.preventDefault();
+      const f = e.target;
+      const data = {
+        nombre: f.nombre.value.trim(),
+        email: f.email.value.trim(),
+        fecha: f.fecha.value,
+        turno: f.turno.value,
+        personas: f.personas.value,
+        tipo: f.tipo.value,
+        msg: f.msg.value.trim(),
+      };
+
+      const subject = encodeURIComponent(`Reserva Tsuki’s Cat Café · ${data.fecha} ${data.turno}`);
+      const body = encodeURIComponent(
+`Hola Tsuki’s Cat Café,
+
+Quiero reservar una visita:
+
+- Nombre: ${data.nombre}
+- Email: ${data.email}
+- Fecha: ${data.fecha}
+- Turno: ${data.turno}
+- Personas: ${data.personas}
+- Tipo: ${data.tipo}
+
+Notas:
+${data.msg || '(sin notas)'}
+
+Gracias!`
+      );
+
+      // Cambia este email por el real del negocio:
+      const to = 'hola@tsukiscatcafe.com';
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+      return false;
+    }
+
+    // Init carousels
+    document.querySelectorAll('.carousel').forEach((c) => setupCarousel(c, {autoplay:true, interval: 5200}));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
